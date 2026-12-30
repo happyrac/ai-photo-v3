@@ -1,4 +1,4 @@
-<!doctype html><html lang=zh-Hant><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>2026冬藏回娘家</title>
+<!doctype html><html lang=zh-Hant><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><title>2026冬藏回娘家</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f6f4ea;color:#143c37;font:16px/1.7 system-ui,sans-serif}main{max-width:650px;margin:auto;padding:18px}header{position:relative;isolation:isolate;overflow:hidden;border-radius:23px;background:linear-gradient(#fff9e9,#fff3d5);box-shadow:0 3px 12px #7a482016;color:#143e38;text-align:center;container-type:inline-size}
 header::after{content:"";position:absolute;inset:4px;border:1px solid #c4903f;border-radius:19px;pointer-events:none;z-index:3}
@@ -20,22 +20,108 @@ header::after{content:"";position:absolute;inset:4px;border:1px solid #c4903f;bo
  .harbour{height:0;padding-bottom:37%;margin:0}.harbour i{width:395%;height:101.4%;left:-22%;top:2.7%}.harbour i+i{left:-195%}
  .harbour img{width:28%;left:24%;bottom:4%}.harbour img+img{width:27%;left:48%;bottom:4%}
 }
-section,article{background:white;border-radius:20px;padding:20px;margin:15px 0}h2{font-size:20px;margin:0}p,footer{font-size:14px;color:#516965}button,a{display:block;width:100%;padding:13px;text-align:center;text-decoration:none;border:0;border-radius:14px;background:#106557;color:white;font:bold 17px system-ui;cursor:pointer;margin:10px 0}button.secondary,a.secondary{color:#15594f;background:#e4f0eb}button:disabled{opacity:.45}input[type=text]{width:100%;padding:10px;font-size:16px}input[type=checkbox]{width:18px;height:18px;accent-color:#106557}#msg{color:#954917;font-weight:bold}#qr{text-align:center}#qr img{max-width:100%;height:auto}#link{overflow-wrap:anywhere}article img{width:100%;border-radius:10px}progress{width:100%;accent-color:#106557}button[hidden]{display:none}@media print{body *{visibility:hidden}#poster,#poster *{visibility:visible}#poster{position:absolute;top:0;left:0;width:100%;text-align:center}#poster button,#poster input,#poster p{display:none}}
-#zipPanel[hidden],#zipPanel [hidden]{display:none}
-#zipPanel{margin:14px 0 0;border-top:1px solid #e2e9e2;padding-top:14px}
-#packAll{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:8px;padding:15px 6px;margin:0 0 8px;background:#105c50;line-height:1.4}
-#packAll svg{flex-shrink:0}
-#packCount{margin-left:.35em}
-.zipBadge{padding:3px 6px;background:#ffebbe;color:#693d10;font:bold 12px/1.25 system-ui;letter-spacing:.04em;border-radius:5px}
-#packInfo,#packTip{font-size:14px;line-height:1.65;color:#416158;overflow-wrap:anywhere}
-#packTip{margin:0 0 6px}
-#packInfo.warn{color:#913b18}
-#packProgress{display:block;height:12px;accent-color:#106557;margin:4px 0 10px}
-#packLinks a{font-size:16px;line-height:1.5;padding:13px 8px}
-#packLinks a.part{background:#e4f0eb;color:#15594f}
-#zipPanel:not([hidden])+#reset{background:white;border:1px solid #c4d8d1;margin:12px 0 0;font-size:15px;padding:10px}
-#zipPanel button:focus-visible,#packLinks a:focus-visible{outline:3px solid #ab5817;outline-offset:3px}
-@media(max-width:360px){#packAll{font-size:15px;gap:5px}#packAll svg{width:20px}}
+:root{color-scheme:light;--pine:#135c50;--ink:#153f38;--gold:#ad451f;--page:#f7f5ec;--pagewidth:650px;--edge:clamp(12px,3.5vw,19px);--dock:122px}
+html{scroll-padding-bottom:calc(var(--dock) + 12px);-webkit-text-size-adjust:100%}
+body{background:var(--page);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"PingFang TC","Microsoft JhengHei",system-ui,sans-serif;line-height:1.5}
+main{max-width:var(--pagewidth);padding:var(--edge) var(--edge) calc(var(--dock) + 24px)}
+header{border-radius:21px}
+header::after{border-radius:17px}
+[hidden]{display:none!important}
+button,a{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;text-decoration:none}
+button{border:0;padding:0;background:none}
+button:disabled{cursor:default}
+button:focus-visible,a:focus-visible{outline:3px solid #c58225;outline-offset:3px}
+button:not(:disabled):active{filter:brightness(.91)}
+svg.ico{width:1.25em;height:1.25em;flex:none;vertical-align:middle;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.topline,.option,.tools,.tool,.cta,.light-controls,.light-nav{display:flex;align-items:center}
+.topline{justify-content:space-between;gap:4px;margin:12px 1px 0}
+h2{font-size:1.25rem;font-weight:750;letter-spacing:.02em;line-height:1.35;margin:0}
+h2 b{color:#a33620;font-weight:780;font-variant-numeric:tabular-nums}
+.option{min-height:44px;font-weight:650;font-size:.91rem;color:var(--pine)}
+.option span{display:flex;align-items:center;gap:5px;border:1px solid #bacfc5;background:#fffcf4;padding:6px 11px;border-radius:99px;line-height:1.35}
+.option[aria-pressed=true] span{background:#d9eee3;border-color:var(--pine)}
+.option:disabled span{color:#506c62;background:transparent;border-color:#cbd6d0}
+.tip{font-size:.91rem;letter-spacing:.02em;color:#50665d;margin:0 1px 12px;line-height:1.55}
+#photos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.frame{position:relative;min-width:0;border-radius:11px;aspect-ratio:1;isolation:isolate;background:#e8e4d7}
+.open,.open img{display:block;width:100%;height:100%;border-radius:inherit;object-fit:cover}
+.open{overflow:hidden;position:absolute;inset:0}
+.open img{user-select:none}
+.open:after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 57% 52% at 97% 0%,rgba(13,31,25,.24),transparent)}
+.frame.chosen .open:after{border-radius:inherit;box-shadow:inset 0 0 0 3px #087765,inset 0 0 0 4.5px #f6fff3;background:rgba(6,96,73,.045)}
+.tick{position:absolute;right:0;top:0;width:44px;height:44px;display:grid;place-items:center;z-index:2}
+.circle{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;border:2px solid white;background:rgba(10,25,26,.29);box-shadow:0 1px 4px #13232555;color:white}
+.circle svg{visibility:hidden}
+.chosen .circle,.circle.yes{background:#087660}
+.chosen .circle svg,.circle.yes svg{visibility:visible;width:16px;height:16px;stroke-width:3.2}
+#bottomNote{margin:16px auto 5px;text-align:center;color:#586d65;font-size:.88rem}
+#load{margin:8px auto 0;min-height:44px;display:block;text-decoration:underline;text-underline-offset:3px}
+.dock{position:fixed;bottom:0;left:0;right:0;z-index:10;margin:auto;max-width:var(--pagewidth);padding:4px var(--edge) calc(13px + env(safe-area-inset-bottom,0px));background:#fffef9;box-shadow:0 -4px 18px #183b3014;border-top:1px solid #deded1}
+.tools{display:grid;grid-template-columns:1fr auto 1fr;gap:4px;margin:0 1px 5px}
+.tool{justify-self:start;gap:7px;min-height:44px;font-size:.96rem;font-weight:650;color:#165949}
+.tool:last-child{justify-self:end}
+.tool:disabled{color:#74837a}
+.box{width:20px;height:20px;border-radius:6px;display:grid;place-items:center;border:1.6px solid #7c9d91}
+.box svg.ico{visibility:hidden;width:16px;height:16px;stroke-width:3}
+#toggleAll[aria-checked=true] .box{background:#087660;color:white;border-color:#087660}
+#toggleAll[aria-checked=true] svg.ico{visibility:visible}
+#count{font-variant-numeric:tabular-nums;font-size:.97rem;color:#40544c}
+#count strong{color:#a33620;font-size:1.15rem}
+.cta{width:100%;min-height:52px;justify-content:center;gap:10px;font-size:1.095rem;font-weight:700;letter-spacing:.04em;color:white;border-radius:15px;box-shadow:0 2px 3px #144b3e0d;background:var(--pine);padding:12px 8px}
+.cta:disabled{background:#e2eae5;color:#546c63;box-shadow:none}
+.zip{font-weight:800;font-size:.77rem;letter-spacing:.07em;background:#ffeabb;border-radius:5px;padding:2px 6px;color:#673c0e}
+#downloadNotice{font-size:.9rem;display:flex;gap:10px;align-items:center;justify-content:center;padding:2px 0 9px;color:#245340}
+#redo{font-weight:bold;text-decoration:underline;text-underline-offset:3px}
+#light{max-width:none;max-height:none;width:100%;height:100%;padding:0;margin:0;border:0;color:white;background:#101a18;overscroll-behavior:contain}
+#light::backdrop{background:#101a18}
+.light-layout{display:flex;flex-direction:column;justify-content:space-between;height:100%;max-width:850px;margin:auto;padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px)}
+.light-nav,.light-controls{justify-content:space-between;min-height:64px;padding:6px 13px;gap:10px;font-size:1rem;font-weight:600}
+.light-controls{padding-bottom:20px}
+.nav{width:44px;height:44px;display:grid;place-items:center;border-radius:50%;background:#ffffff17;flex-shrink:0}
+.nav:disabled{opacity:.33}
+#showPhoto{display:block;width:100%;height:0;flex:1;min-height:0;object-fit:contain;touch-action:pan-y pinch-zoom;user-select:none}
+#lightToggle{display:flex;align-items:center;justify-content:center;min-height:48px;border-radius:24px;gap:9px;border:1px solid #77908a;padding:0 17px}
+#lightToggle[aria-pressed=true]{background:#175e50;border-color:#5b9384}
+#lightToggle .circle{width:22px;height:22px}
+#lightStatus{color:#c7d9d2;font-size:.9rem}
+@media(min-width:651px){.dock{border-radius:18px 18px 0 0}.frame{border-radius:13px}#photos{gap:9px}}
+@media(max-width:359px){.topline{margin-top:8px}h2{font-size:1.12rem}.option span{padding:5px 9px}.tip{font-size:.86rem}.tool,#count{font-size:.88rem}.tool{gap:5px}.tools{margin-bottom:3px}.cta{min-height:48px}.frame{border-radius:9px}.tick{width:40px;height:40px}.circle{width:22px;height:22px}.light-controls{gap:5px}#lightToggle{padding:0 10px}}
+@media(max-height:500px){.dock{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding-block:7px}.tools{margin:0;min-width:258px;flex:1}.cta{min-height:44px;padding:6px 10px;width:auto;flex:1;min-width:201px}.light-nav,.light-controls{min-height:48px;padding:3px 12px}}
+@media(max-width:650px){
+ html{scrollbar-width:none}
+ html::-webkit-scrollbar{width:0;height:0}
+}
+main:not(.hasResults){padding-bottom:20px}
+#finder{background:white;border-radius:20px;padding:20px;margin:15px 0;line-height:1.7}
+#finder p,#note{font-size:14px;color:#516965;line-height:1.7;margin:14px 0}
+#finder button{display:block;width:100%;padding:13px;text-align:center;border-radius:14px;background:#106557;color:white;font:bold 17px system-ui;margin:10px 0}
+#finder .secondary{color:#15594f;background:#e4f0eb}
+#finder button:disabled{opacity:.45}
+#finder input[type=checkbox]{width:18px;height:18px;accent-color:#106557}
+#msg{color:#954917;font-weight:bold}
+.instructions{display:flex;align-items:center;justify-content:space-between;gap:7px;margin:0 1px 9px}
+.instructions .tip{margin:0}
+#reset{min-height:36px;flex-shrink:0;font-size:.9rem;text-decoration:underline;text-underline-offset:4px;font-weight:600;color:var(--pine)}
+.open .hint{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#50665d;font-size:.85rem;line-height:1.35;white-space:pre-line;padding:16px 4px 0}
+.open img:not([src]){visibility:hidden}
+.frame:has(img[src]) .hint{display:none}
+#largeHint{position:absolute;left:8%;right:8%;top:47%;text-align:center;color:white;background:#153f38;border-radius:14px;padding:13px}
+.dock{max-height:65vh;max-height:65dvh;overflow-y:auto;overscroll-behavior:contain}
+.tools{grid-template-columns:1fr auto 1fr}
+#count{white-space:nowrap}
+#zipPanel{width:100%;text-align:center;line-height:1.5;font-size:.925rem}
+#packInfo{color:#34594d;overflow-wrap:anywhere}
+#packInfo.warn{color:#984728}
+#packProgress{width:100%;display:block;height:10px;accent-color:#106557;margin:4px 0 10px}
+#packLinks a,#packStop,#packRetry,#packDone{display:block;font-size:1rem;line-height:1.45;border-radius:13px;margin:8px auto 0;width:100%;background:var(--pine);color:white;font-weight:bold;padding:11px 6px}
+#packStop,#packLinks a.part,#packDone{color:var(--pine);background:#e4f0eb}
+#packDone{font-size:.92rem;padding:7px;background:none;text-decoration:underline}
+#packTip{color:#51695b;margin:7px 0 0;font-size:.86rem}
+#packStop:focus-visible,#packRetry:focus-visible,#packLinks a:focus-visible{outline:3px solid #ab5817;outline-offset:3px}
+#lightToggle:disabled,.tool:disabled,.tick:disabled{cursor:default}
+@media(max-width:360px){.instructions .tip{font-size:.81rem;letter-spacing:0}#reset{font-size:.83rem}.tools{grid-template-columns:auto 1fr auto}.tools #count{text-align:center;font-size:.83rem}}
+@media(max-height:500px){.dock{max-height:75vh;max-height:75dvh}.tools,.cta{flex:1 1 auto}.dock:has(#zipPanel:not([hidden])) .tools{display:none}}
+
 </style>
 <main><header>
 <div class="intro"><small>一期一會 回家團圓</small><h1><span>2026</span>冬藏回娘家</h1><div>找回你在活動裡的精彩瞬間</div></div>
@@ -48,30 +134,62 @@ section,article{background:white;border-radius:20px;padding:20px;margin:15px 0}h
 </svg>
 <div class="harbour" role="img" aria-label="團團和圓圓相聚在冬藏飄帶的鐵道與高雄港前"><div class="scene"><i></i><i></i></div><img src="tuan.webp" alt="團團"><img src="yuan.webp" alt="圓圓"></div>
 </header>
-<section><h2>拍一張，找回整場回憶</h2><p>請使用本人的單人正面照。自拍留在手機，系統會將人臉特徵傳給主辦人的 Google Apps Script做本次比對。搜尋結果可能包含其他人，請尊重他人隱私。</p>
+<section id="finder"><h2>拍一張，找回整場回憶</h2><p>請使用本人的單人正面照。自拍留在手機，系統會將人臉特徵傳給主辦人的 Google Apps Script做本次比對。搜尋結果可能包含其他人，請尊重他人隱私。</p>
 <p id=net></p><label><input id=ok type=checkbox> 我同意使用本人的人臉特徵尋照</label>
 <button id=cam disabled>立即自拍</button><button id=pick class=secondary disabled>從相簿選照片</button>
 <input hidden id=snap type=file accept="image/*" capture=user><input hidden id=photo type=file accept="image/*">
 <div role=status id=msg>首次使用需載入約 18 MB 的辨識模型</div>
-<div id="zipPanel" hidden>
- <button type="button" id="packAll" aria-describedby="packInfo">
-  <svg aria-hidden="true" width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-   <path d="M3 7V5.5A1.5 1.5 0 0 1 4.5 4H9l2.5 3h8A1.5 1.5 0 0 1 21 8.5v10a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 18.5V7Z"/>
-   <path d="M12 10v7m-3-3 3 3 3-3"/>
-  </svg>
-  <span>一鍵打包下載<span id="packCount"></span></span><span class="zipBadge">ZIP</span>
- </button>
- <progress id="packProgress" aria-label="原圖打包進度" hidden></progress>
+<button class="secondary" id="cancelSearch" hidden>清除結果</button></section>
+<footer id="note">照片可在搜尋後 15 分鐘內取回。選一張下載原圖，選多張打包成 ZIP。</footer>
+<section id="album" aria-label="尋照結果" hidden>
+ <div class="topline">
+  <h2 id="title">找到 <b>0</b> 張照片</h2>
+  <button id="filter" class="option" aria-pressed="false" disabled><span><svg class="ico" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M7 12h10M10 18h4"/></svg> 只看已選</span></button>
+ </div>
+ <div class="instructions"><p class="tip" id="how">點照片放大，點右上角的圓圈勾選</p><button id="reset">重新尋照</button></div>
+ <div id="photos" aria-label="活動照片"></div>
+ <button id="load" hidden>顯示更多照片</button>
+ <p id="bottomNote">請在搜尋後 15 分鐘內下載原圖，並尊重他人隱私。</p>
+</section>
+</main>
+<aside id="dock" hidden class="dock" aria-label="選取與下載">
+ <div class="tools">
+  <button id="toggleAll" class="tool" role="checkbox" aria-checked="false"><span class="box"><svg class="ico" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19.5 6.5"/></svg></span>全選</button>
+  <span id="count" role="status" aria-live="polite" aria-atomic="true">已選 <strong>0</strong> / <span id="total">0</span> 張</span>
+  <button id="clear" class="tool" disabled>取消選取</button>
+ </div>
+ <div id="zipPanel" hidden>
+<progress id="packProgress" aria-label="原圖打包進度" hidden></progress>
  <div id="packInfo" role="status" aria-live="polite" aria-atomic="true"></div>
  <button type="button" id="packStop" class="secondary" hidden>取消打包</button>
  <button type="button" id="packRetry" hidden>重試未完成的照片</button>
  <div id="packLinks"></div>
+ <button id="packDone" hidden>返回選取</button>
  <p id="packTip" hidden>iPhone 可在「檔案」App 點選 ZIP 解壓縮。</p>
 </div>
-<button class=secondary hidden id=reset>清除結果</button></section>
-<div id=grid></div><button hidden id=more>顯示更多</button>
-<footer>原圖請在 15 分鐘內取回。iPhone 若開啟圖片，可長按儲存或使用分享選單。</footer></main>
+
+ <button id="save" class="cta" disabled><svg class="ico" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></svg> <span id="saveText">請先選取照片</span><span id="zipTag" class="zip" hidden>ZIP</span></button>
+</aside>
+<dialog id="light" aria-label="放大預覽照片">
+ <div class="light-layout">
+  <div class="light-nav"><button class="nav" id="dismiss" aria-label="關閉大圖"><svg class="ico" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M6 18L18 6"/></svg></button><span id="where" aria-live="polite"></span><span id="lightStatus"></span></div>
+  <img id="showPhoto" alt="" draggable="false"><button id="largeHint" hidden>載入中…</button>
+  <div class="light-controls">
+   <button class="nav" id="prev" aria-label="上一張"><svg class="ico" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+   <button id="lightToggle" aria-pressed="false"><span class="circle"><svg class="ico" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19.5 6.5"/></svg></span><span id="toggleText">選取這張</span></button>
+   <button class="nav" id="next" aria-label="下一張"><svg class="ico" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+  </div>
+ </div>
+</dialog>
+<template id="tile">
+ <div class="frame">
+  <button class="open" type="button"><span class="hint">載入中…</span><img alt="" draggable="false" decoding="async" loading="lazy"></button>
+  <button class="tick" type="button" role="checkbox" aria-checked="false"><span class="circle"><svg class="ico" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19.5 6.5"/></svg></span></button>
+ </div>
+</template>
+
 <script>
+'use strict';
 const $=id=>document.getElementById(id)
 let deployment='',key=''
 async function openEvent(){
@@ -92,12 +210,12 @@ async function openEvent(){
  enable()
 }
 window.addEventListener('hashchange',()=>location.reload())
-let model,token=0,results=[],i=0,busy=false,urls=[]
+let model,token=0,results=[],busy=false
 async function api(op,extra={},signal){
  if(!/^[\w-]+$/.test(deployment)||!key)throw Error('請重新掃碼')
  let r=await fetch('https://script.google.com/macros/s/'+deployment+'/exec',{method:'POST',signal,credentials:'omit',referrerPolicy:'no-referrer',body:JSON.stringify({op,key,...extra})})
  let d=await r.json();if(d.error)throw Error(d.error);return d}
-function revoke(){clearPack();urls.splice(0).forEach(u=>URL.revokeObjectURL(u))}
+
 // Store already-compressed photographs without re-encoding. No third-party scripts or file hosts.
 const zipCRC = Uint32Array.from({length:256},(_,n)=>{
  for(let j=0;j<8;j++) n=(n>>>1)^((n&1)?0xedb88320:0)
@@ -156,45 +274,7 @@ function buildPhotoZip(items){
  return new Blob([...files,...directory,end.buffer],{type:'application/zip'})
 }
 
-// A job is scoped to one set of returned tickets. Never enumerate the Drive folder.
-let packJob=null
-function packStatus(text,warning=false){
- $('packInfo').classList.toggle('warn',warning)
- $('packInfo').textContent=text
-}
-function removePackLinks(){
- for(const a of $('packLinks').querySelectorAll('a')) URL.revokeObjectURL(a.href)
- $('packLinks').replaceChildren()
- $('packTip').hidden=true
-}
-function clearPack(){
- const old=packJob
- packJob=null
- if(old){
-  old.controller.abort()
-  old.entries.clear()
-  old.todo.length=0
- }
- removePackLinks()
- for(const id of ['zipPanel','packProgress','packStop','packRetry'])$(id).hidden=true
- $('packAll').hidden=false
- $('packProgress').value=0
- packStatus('')
-}
-function offerPack(){
- if(!results.length)return
- $('packCount').textContent='· '+results.length+' 張'
- $('zipPanel').hidden=false
- packStatus('含未展開的原圖，請在 15 分鐘內下載。')
-}
-function activePack(job){
- return packJob===job&&token===job.token&&!job.controller.signal.aborted&&$('ok').checked
-}
-function readPackProgress(job){
- const total=job.total,ok=job.entries.size,done=ok+job.failed.size
- $('packProgress').value=done
- packStatus('正在打包 '+done+' / '+total+' 張'+(job.failed.size?'，其中 '+job.failed.size+' 張未取回':'')+'。請保持此頁開啟。')
-}
+
 async function requestOriginal(ticket,signal){
  for(let attempt=0;attempt<2;attempt++){
   if(signal.aborted)throw Error('已取消')
@@ -226,79 +306,123 @@ function zipParts(entries){
  if(batch.length)parts.push(batch)
  return parts
 }
+
+// Keep the selection immutable for the duration of a download, including retries.
+let packJob=null
+function packStatus(text,warning=false){
+ $('packInfo').classList.toggle('warn',warning)
+ $('packInfo').textContent=text
+}
+function removePackLinks(){
+ for(const a of $('packLinks').querySelectorAll('a')) URL.revokeObjectURL(a.href)
+ $('packLinks').replaceChildren()
+ $('packTip').hidden=true
+}
+function clearPack(){
+ const job=packJob
+ packJob=null
+ if(job){
+  job.controller.abort()
+  job.entries.clear()
+  job.todo.length=0
+ }
+ removePackLinks()
+ for(const id of ['zipPanel','packProgress','packStop','packRetry','packDone'])$(id).hidden=true
+ $('save').hidden=false
+ $('packProgress').value=0
+ packStatus('')
+}
+function activePack(job){
+ return packJob===job&&token===job.token&&!job.controller.signal.aborted&&$('ok').checked
+}
+function readPackProgress(job){
+ const done=job.entries.size+job.failed.size
+ $('packProgress').value=done
+ packStatus(job.total===1?'正在取回原圖…':'正在打包 '+done+' / '+job.total+' 張'+(job.failed.size?'，其中 '+job.failed.size+' 張未取回':'')+'。請保持此頁開啟。')
+}
+function addFileLink(blob,name,text,partial){
+ const link=document.createElement('a')
+ link.href=URL.createObjectURL(blob)
+ link.download='2026冬藏回娘家_'+name
+ link.textContent=text+' · '+Math.max(.1,blob.size/1048576).toFixed(1)+' MB'
+ if(partial)link.className='part'
+ $('packLinks').append(link)
+}
 function finishPack(job){
  if(!activePack(job))return
  job.running=false
  $('packStop').hidden=$('packProgress').hidden=true
+ $('packDone').hidden=false
  const good=job.entries.size,miss=job.total-good
- const batches=zipParts(job.entries)
- const links=$('packLinks')
- for(const [ix,items] of batches.entries()){
-  const zip=buildPhotoZip(items)
-  const a=document.createElement('a')
-  const part=batches.length>1?'_第'+(ix+1)+'包':''
-  a.href=URL.createObjectURL(zip)
-  a.download='2026冬藏回娘家_原圖'+(miss?'_部分':'')+part+'_'+items.length+'張.zip'
-  a.textContent='下載 ZIP'+(part?' 第 '+(ix+1)+' 包':'')+'（'+items.length+' 張）· '+Math.max(.1,zip.size/1048576).toFixed(1)+' MB'
-  if(miss)a.className='part'
-  links.append(a)
+ const single=job.total===1
+ if(single&&good){
+  const entry=job.entries.get(job.selection[0])
+  addFileLink(entry.blob,entry.name,'下載原圖',false)
+ }else if(good){
+  const parts=zipParts(job.entries)
+  for(const [ix,items] of parts.entries()){
+   const part=parts.length>1?'第 '+(ix+1)+' 包':''
+   addFileLink(buildPhotoZip(items),'原圖'+(miss?'_部分':'')+(part?'_'+part:'')+'_'+items.length+'張.zip',
+      '下載 ZIP '+part+'（'+items.length+' 張）',miss>0)
+  }
+  $('packTip').hidden=false
  }
- $('packTip').hidden=!good
+ const links=$('packLinks')
  if(miss){
-  const nums=[...job.failed].sort((a,b)=>a-b)
-  const which=nums.length&&miss<=5?'（第 '+nums.map(n=>n+1).join('、')+' 張）':''
+  const failed=[...job.failed].sort((a,b)=>a-b)
+  const which=miss<=5?'（第 '+failed.map(n=>n+1).join('、')+' 張）':''
   const why=job.expired?'連結已失效，請重新尋照。':job.reason||'請確認網路後重試。'
   packStatus('已取回 '+good+' / '+job.total+' 張，還有 '+miss+' 張未取回'+which+'。'+why+(good?'可先下載已取回的照片。':''),true)
   $('packRetry').textContent='重試未取回的 '+miss+' 張'
   $('packRetry').hidden=job.expired
   if(job.expired)job.entries.clear()
-  return
- }
- job.entries.clear()
- if(batches.length>1){
-  packStatus('已打包全部 '+good+' 張。因檔案較大，分成 '+batches.length+' 包，請逐一點選下方按鈕下載。')
  }else{
-  packStatus('已打包全部 '+good+' 張原圖。若沒有自動下載，請點下方按鈕。')
-  try{links.firstElementChild.click()}catch{}
+  job.entries.clear()
+  if(links.children.length>1){
+   packStatus('已打包選取的 '+good+' 張照片。檔案較大，請逐一下載下方 '+links.children.length+' 包。')
+  }else{
+   packStatus((single?'原圖已準備好。':'已打包選取的 '+good+' 張原圖。')+'若未自動下載，請點下方按鈕。')
+   try{links.firstElementChild.click()}catch{}
+  }
  }
+ update()
+ pump()
 }
-async function runPack(retry){
- if(!results.length||!$('ok').checked||packJob?.running)return
+async function runPack(retry=false){
+ if(!selected.size||!$('ok').checked||packJob?.running||!results.length)return
  if(retry&&(!packJob||packJob.expired||packJob.token!==token))return
  if(!retry){
   clearPack()
-  packJob={token,total:results.length,entries:new Map(),controller:new AbortController()}
+  const selection=Array.from(selected).sort((a,b)=>a-b)
+  packJob={token,selection,total:selection.length,entries:new Map(),controller:new AbortController()}
  }
  const job=packJob
  job.running=true
  job.reason=''
  job.expired=false
  job.failed=new Set()
- job.todo=results.map((ticket,index)=>({ticket,index})).filter(x=>!job.entries.has(x.index))
+ job.todo=job.selection.filter(index=>!job.entries.has(index))
  removePackLinks()
  $('zipPanel').hidden=false
- $('packAll').hidden=$('packRetry').hidden=true
+ $('save').hidden=$('packRetry').hidden=$('packDone').hidden=true
  $('packStop').hidden=$('packProgress').hidden=false
+ $('packStop').textContent=job.total===1?'取消下載':'取消打包'
  $('packProgress').max=job.total
- readPackProgress(job)
+ readPackProgress(job);update()
  async function worker(){
   while(activePack(job)&&job.todo.length&&!job.expired){
-   const {ticket,index}=job.todo.shift()
+   const index=job.todo.shift()
    try{
-    const original=await requestOriginal(ticket,job.controller.signal)
+    const d=await requestOriginal(results[index],job.controller.signal)
     if(!activePack(job))return
-    job.entries.set(index,photoEntry(index,original))
+    job.entries.set(index,photoEntry(index,d))
    }catch(e){
     if(!activePack(job))return
     job.failed.add(index)
-    if(/已失效|到期|請重新掃碼/.test(e.message)){
-     job.expired=true
-     for(const item of job.todo)job.failed.add(item.index)
-     job.todo.length=0
-    }else if(/超過|已異動/.test(e.message)){
-     job.reason='有照片超過大小限制或已異動，請洽主辦人。'
-    }else if(!navigator.onLine){
-     for(const item of job.todo)job.failed.add(item.index)
+    if(/已失效|到期|請重新掃碼/.test(e.message))job.expired=true
+    else if(/超過|已異動/.test(e.message))job.reason='有照片超過大小限制或已異動，請洽主辦人。'
+    if(job.expired||!navigator.onLine){
+     for(const item of job.todo)job.failed.add(item)
      job.todo.length=0
     }
    }
@@ -310,44 +434,328 @@ async function runPack(retry){
   finishPack(job)
  }catch{
   if(!activePack(job))return
-  clearPack();offerPack()
-  packStatus('這次未能建立 ZIP，請再試一次，或改用單張下載。',true)
+  clearPack();update();pump()
+  $('how').textContent='未能建立下載檔，請減少張數或稍後再試。'
  }
 }
-$('packAll').onclick=()=>runPack(false)
+$('save').onclick=()=>runPack()
 $('packRetry').onclick=()=>runPack(true)
-$('packStop').onclick=()=>{
- clearPack();offerPack()
- packStatus('已取消打包，仍可重新打包或單張下載。')
+$('packStop').onclick=$('packDone').onclick=()=>{
+ clearPack();update();pump();$('save').focus({preventScroll:true})
 }
 
-openEvent()
-function enable(){for(let k of ['pick','cam'])$(k).disabled=busy||!key||!$('ok').checked}
-function reset(){token++;revoke();results=[];i=0;$('grid').replaceChildren();$('more').hidden=$('reset').hidden=true;$('msg').textContent='';$('ok').checked=false;busy=false;enable()}
-$('reset').onclick=reset;$('ok').onchange=()=>$('ok').checked?enable():reset()
-$('cam').onclick=()=>$('snap').click();$('pick').onclick=()=>$('photo').click()
-async function show(){
- let t=token,part=results.slice(i,i+4);$('more').hidden=true;
- for(let ticket of part){
- if(t!==token)return
- const n=++i,box=document.createElement('article'),im=new Image(),a=document.createElement('button'),label=document.createElement('p')
- label.textContent='照片 '+n+' · 正在載入預覽';a.textContent='取回原圖';box.append(im,label,a);$('grid').append(box)
- a.onclick=async()=>{a.disabled=true;a.textContent='正在讀取原圖…'
- try{let d=await api('file',{ticket});if(t!==token)return
- let b=new Blob([Uint8Array.from(atob(d.data),v=>v.charCodeAt(0))],{type:d.type}),link=document.createElement('a');link.href=URL.createObjectURL(b);urls.push(link.href);link.download='photo-'+n+'.'+(d.type==='image/png'?'png':d.type==='image/webp'?'webp':'jpg');link.textContent='下載原圖 · '+(b.size/1048576).toFixed(1)+' MB';a.replaceWith(link);im.src=link.href
- }catch(e){a.disabled=false;a.textContent='重新取回';label.textContent=e.message}}
- try{let d=await api('preview',{ticket});if(t!==token)return;if(a.isConnected)im.src='data:'+d.type+';base64,'+d.data;label.textContent='照片 '+n}catch(e){label.textContent=e.message}
+const selected=new Set(),pageSize=18,light=$('light')
+let ids=[],shown=0,filtered=false,position=0,current=0,viewerSet=[],startingPoint=null
+let tiles=[],thumbs=[],session=null,nearby=null
+const moreObserver='IntersectionObserver' in window?new IntersectionObserver(entries=>{
+ if(session&&entries.some(e=>e.isIntersecting)&&shown<results.length&&!filtered)more()
+},{rootMargin:'0px 0px 150px 0px'}):null
+function syncDock(){
+ document.documentElement.style.setProperty('--dock',Math.ceil($('dock').getBoundingClientRect().height)+'px')
+}
+function disposeAlbum(){
+ const old=session
+ session=null
+ if(old){for(const ctrl of old.active)ctrl.abort();old.wait.clear()}
+ nearby?.disconnect()
+ moreObserver?.disconnect()
+ clearPack()
+ if(light.open)light.close()
+ document.body.style.overflow=''
+ $('showPhoto').removeAttribute('src')
+ $('showPhoto').alt=''
+ $('photos').replaceChildren()
+ selected.clear()
+ ids=[];tiles=[];thumbs=[];viewerSet=[];shown=0;filtered=false;startingPoint=null
+ $('album').hidden=$('dock').hidden=$('load').hidden=true
+ $('finder').hidden=$('note').hidden=false
+ document.querySelector('main').classList.remove('hasResults')
+}
+function presentAlbum(){
+ ids=results.map((_,i)=>i)
+ const s=session={active:new Set(),wait:new Set(),expired:false}
+ $('finder').hidden=$('note').hidden=true
+ $('album').hidden=$('dock').hidden=false
+ document.querySelector('main').classList.add('hasResults')
+ $('total').textContent=ids.length
+ $('how').textContent='點照片放大，點右上角的圓圈勾選'
+ $('bottomNote').textContent='請在搜尋後 15 分鐘內下載原圖，並尊重他人隱私。'
+ if('IntersectionObserver' in window){
+  nearby=new IntersectionObserver(entries=>{
+   if(s!==session)return
+   for(const e of entries){
+    const id=Number(e.target.dataset.n)
+    if(e.isIntersecting)queuePreview(id)
+    else if(!light.open||id!==current)s.wait.delete(id)
+   }
+  },{rootMargin:'240px 0px'})
  }
- if(t===token)$('more').hidden=i>=results.length}
-$('more').onclick=show
+ window.scrollTo(0,0)
+ more()
+ moreObserver?.observe($('load'))
+ $('title').setAttribute('tabindex','-1')
+ $('title').focus({preventScroll:true})
+}
+function queuePreview(id,priority=false){
+ if(!session||thumbs[id]||!results[id]||session.expired)return
+ if(priority)session.wait=new Set([id,...session.wait])
+ else session.wait.add(id)
+ pump()
+}
+function pump(){
+ const s=session
+ if(!s||s.expired)return
+ while(s.active.size<(packJob?.running?1:3)&&s.wait.size){
+  const id=s.wait.values().next().value
+  s.wait.delete(id)
+  if(thumbs[id]||(!light.open&&filtered&&!selected.has(id)))continue
+  fetchPreview(s,id)
+ }
+}
+function previewFailure(id,message){
+ const el=tiles[id]
+ if(el){
+  el.querySelector('img').removeAttribute('src')
+  el.querySelector('.hint').textContent=message
+  el.querySelector('.hint').hidden=false
+ }
+}
+async function fetchPreview(s,id){
+ const ctrl=new AbortController()
+ s.active.add(ctrl)
+ const timer=setTimeout(()=>ctrl.abort(),30000)
+ thumbs[id]='pending'
+ try{
+  const d=await api('preview',{ticket:results[id]},ctrl.signal)
+  if(session!==s)return
+  if(!d.data||!/^image\/(jpeg|jpg|png|webp|gif)$/i.test(d.type))throw Error('無法載入預覽')
+  thumbs[id]='data:'+d.type+';base64,'+d.data
+  putPreview(id)
+ }catch(e){
+  if(s!==session)return
+  thumbs[id]='error'
+  if(/已失效|到期|請重新掃碼/.test(e.message)){
+   s.expired=true;s.wait.clear()
+   $('how').textContent='連結已到期，請重新尋照。'
+   for(let i=0;i<shown;i++)if(!thumbs[i])previewFailure(i,'連結已到期')
+  }
+  previewFailure(id,s.expired?'連結已到期':'預覽失敗\n點此重試')
+ }finally{
+  clearTimeout(timer);s.active.delete(ctrl)
+  if(session===s){
+   if(light.open&&id===current)showFrame()
+   pump()
+  }
+ }
+}
+function putPreview(id){
+ const el=tiles[id]
+ if(!el)return
+ if(thumbs[id]?.startsWith('data:')){
+  const img=el.querySelector('img'),s=session
+  img.onerror=()=>{
+   if(session!==s)return
+   thumbs[id]='error';previewFailure(id,'預覽失敗\n點此重試')
+   if(light.open&&id===current)showFrame()
+  }
+  img.src=thumbs[id]
+  el.querySelector('.hint').hidden=true
+  nearby?.unobserve(el)
+ }else if(session.expired)previewFailure(id,'連結已到期')
+ else if(thumbs[id]==='error')previewFailure(id,'預覽失敗\n點此重試')
+}
+function createTile(id){
+ const el=$('tile').content.firstElementChild.cloneNode(true)
+ const open=el.querySelector('.open'),tick=el.querySelector('.tick')
+ el.dataset.n=id
+ open.setAttribute('aria-label','放大第 '+(id+1)+' 張照片')
+ tick.setAttribute('aria-label','選取第 '+(id+1)+' 張照片')
+ open.onclick=()=>zoom(id)
+ tick.onclick=()=>toggle(id)
+ tiles[id]=el
+ putPreview(id)
+ if(nearby)nearby.observe(el)
+ else queuePreview(id)
+ return el
+}
+function more(){
+ const end=Math.min(results.length,shown+pageSize)
+ const frag=document.createDocumentFragment()
+ for(;shown<end;shown++)frag.append(createTile(shown))
+ $('photos').append(frag)
+ update()
+}
+function update(){
+ if(!session)return
+ const n=selected.size,locked=!!packJob?.running
+ if(!n)filtered=false
+ $('filter').disabled=!n
+ $('filter').setAttribute('aria-pressed',String(filtered))
+ $('filter').querySelector('span').lastChild.textContent=filtered?' 顯示全部':' 只看已選'
+ $('title').innerHTML=filtered?'已選 <b>'+n+'</b> 張照片':'找到 <b>'+results.length+'</b> 張照片'
+ $('toggleAll').setAttribute('aria-checked',n===results.length?'true':n?'mixed':'false')
+ $('count').querySelector('strong').textContent=n
+ $('toggleAll').disabled=locked
+ $('clear').disabled=$('save').disabled=locked||!n
+ $('saveText').textContent=n>1?'一鍵打包下載':n===1?'下載這張照片':'請先選取照片'
+ $('zipTag').hidden=n<=1
+ for(let i=0;i<shown;i++){
+  const el=tiles[i],yes=selected.has(i)
+  el.classList.toggle('chosen',yes)
+  el.hidden=filtered&&!yes
+  const check=el.querySelector('.tick')
+  check.setAttribute('aria-checked',String(yes));check.disabled=locked
+ }
+ $('load').hidden=shown>=results.length||filtered
+ if(light.open)updateLight()
+ syncDock()
+}
+function toggle(id){
+ if(packJob?.running)return
+ clearPack()
+ if(selected.has(id))selected.delete(id)
+ else selected.add(id)
+ update()
+}
+function chooseAll(yes){
+ if(packJob?.running)return
+ clearPack()
+ filtered=false
+ selected.clear()
+ if(yes)for(const id of ids)selected.add(id)
+ update()
+}
+$('clear').onclick=()=>chooseAll(false)
+$('toggleAll').onclick=()=>chooseAll(selected.size!==results.length)
+$('filter').onclick=()=>{
+ filtered=!filtered
+ if(filtered){
+  const end=Math.max(...selected)+1
+  const frag=document.createDocumentFragment()
+  for(;shown<end;shown++)frag.append(createTile(shown))
+  $('photos').append(frag)
+ }
+ update()
+}
+$('load').onclick=more
+function updateLight(){
+ $('where').textContent=(position+1)+' / '+viewerSet.length
+ $('lightStatus').textContent='已選 '+selected.size+' 張'
+ const yes=selected.has(current)
+ $('lightToggle').disabled=!!packJob?.running
+ $('lightToggle').setAttribute('aria-pressed',String(yes))
+ $('lightToggle').querySelector('.circle').classList.toggle('yes',yes)
+ $('toggleText').textContent=yes?'已選取':'選取這張'
+ $('prev').disabled=position===0
+ $('next').disabled=position===viewerSet.length-1
+}
+function showFrame(){
+ const src=thumbs[current],img=$('showPhoto'),hint=$('largeHint')
+ const ready=src?.startsWith('data:')
+ if(ready){if(img.getAttribute('src')!==src)img.src=src}
+ else img.removeAttribute('src')
+ img.alt=ready?'第 '+(current+1)+' 張照片':''
+ hint.hidden=!!ready
+ hint.disabled=src!=='error'||session.expired
+ hint.textContent=session.expired?'連結已失效，請重新尋照':src==='error'?'暫無預覽，點此重試':'正在載入照片…'
+}
+function frame(next){
+ if(next<0||next>=viewerSet.length)return
+ position=next;current=viewerSet[position]
+ if(thumbs[current]==='error')thumbs[current]=null
+ queuePreview(current,true)
+ showFrame();updateLight()
+}
+$('largeHint').onclick=()=>frame(position)
+$('showPhoto').onerror=()=>{
+ if(!session||!light.open||!$('showPhoto').hasAttribute('src'))return
+ thumbs[current]='error';previewFailure(current,'預覽失敗\n點此重試');showFrame()
+}
+function zoom(id){
+ viewerSet=filtered?ids.filter(i=>selected.has(i)):ids
+ frame(viewerSet.indexOf(id))
+ if(light.showModal)light.showModal()
+ else light.setAttribute('open','')
+ document.body.style.overflow='hidden'
+}
+function afterClose(){
+ document.body.style.overflow=''
+ startingPoint=null
+ $('showPhoto').removeAttribute('src')
+ $('showPhoto').alt=''
+ if(filtered&&!selected.has(current))$('filter').focus({preventScroll:true})
+}
+light.addEventListener('close',afterClose)
+$('dismiss').onclick=()=>{if(light.close)light.close();else{light.removeAttribute('open');afterClose()}}
+$('lightToggle').onclick=()=>toggle(current)
+$('prev').onclick=()=>frame(position-1)
+$('next').onclick=()=>frame(position+1)
+light.onkeydown=e=>{
+ if(e.key==='ArrowLeft')frame(position-1)
+ if(e.key==='ArrowRight')frame(position+1)
+}
+$('showPhoto').addEventListener('touchstart',e=>{
+ startingPoint=e.touches.length===1?e.touches[0]:null
+},{passive:true})
+$('showPhoto').addEventListener('touchend',e=>{
+ const a=startingPoint,b=e.changedTouches[0]
+ startingPoint=null
+ if(!a||!b)return
+ const dx=b.clientX-a.clientX,dy=b.clientY-a.clientY
+ if(Math.abs(dx)>42&&Math.abs(dx)>Math.abs(dy)*1.35)frame(position+(dx<0?1:-1))
+},{passive:true})
+$('showPhoto').ontouchcancel=()=>{startingPoint=null}
+window.addEventListener('resize',syncDock)
+if('ResizeObserver' in window)new ResizeObserver(syncDock).observe(document.querySelector('.dock'))
+
 function load(){return new Promise((resolve,reject)=>{let s=document.createElement('script');s.src='./engine.js';s.onload=()=>init().then(resolve,reject);s.onerror=reject;document.head.append(s)})}
-for(let id of ['snap','photo'])$(id).onchange=async e=>{
-let file=e.target.files[0];e.target.value='';if(!file||busy||!$('ok').checked)return
-let t=++token;revoke();busy=true;enable();$('grid').replaceChildren();i=0;results=[];$('more').hidden=true;$('reset').hidden=false
-function msg(x){if(t===token)$('msg').textContent=x}
-try{msg('正在準備辨識模型…');await(model??=load());if(t!==token)return;msg('正在手機上辨識人臉…');let d=await scan(file,true);if(t!==token)return;if(d.length!==1)return msg(d.length?'請使用只有一人的照片':'找不到人臉，請改用清晰的正面照')
-msg('正在搜尋本場相簿…');let list;try{list=(await api('match',{v:Array.from(d[0])})).hits}catch(e){return msg('無法完成搜尋，請稍後重試。'+e.message)}
-if(t!==token)return;results=list;offerPack();msg(list.length?'找到 '+list.length+' 張可能有你的照片':'尚未找到符合照片，請換一張或稍後再試');show()
-}catch(e){console.error(e);msg('請確認網路連線，使用 Safari 或 Chrome 重新開啟，並選用 JPG 照片。')}finally{if(t===token){busy=false;enable()}}}
+
+function enable(){
+ for(const id of ['pick','cam'])$(id).disabled=busy||!key||!$('ok').checked
+}
+function reset(){
+ token++
+ disposeAlbum()
+ results=[]
+ $('ok').checked=false
+ $('cancelSearch').hidden=true
+ $('msg').textContent=key?'請勾選同意後，自拍或從相簿選照片。':'請使用完整的活動連結或掃描 QR Code。'
+ busy=false
+ enable()
+}
+$('ok').onchange=()=>$('ok').checked?enable():reset()
+$('reset').onclick=$('cancelSearch').onclick=()=>{reset();window.scrollTo(0,0);$('ok').focus({preventScroll:true})}
+$('cam').onclick=()=>$('snap').click()
+$('pick').onclick=()=>$('photo').click()
+for(const id of ['snap','photo'])$(id).onchange=async e=>{
+ const file=e.target.files[0];e.target.value=''
+ if(!file||busy||!key||!$('ok').checked)return
+ const t=++token
+ disposeAlbum()
+ results=[];busy=true;enable()
+ $('cancelSearch').hidden=false
+ const msg=x=>{if(t===token)$('msg').textContent=x}
+ try{
+  msg('正在準備辨識模型…')
+  await(model??=load().catch(e=>{model=null;throw e}))
+  if(t!==token)return
+  msg('正在手機上辨識人臉…')
+  const faces=await scan(file,true)
+  if(t!==token)return
+  if(faces.length!==1)return msg(faces.length?'請使用只有一人的照片':'找不到人臉，請改用清晰的正面照')
+  msg('正在搜尋本場相簿…')
+  let list
+  try{list=(await api('match',{v:Array.from(faces[0])})).hits}
+  catch(e){return msg('無法完成搜尋，請稍後重試。'+e.message)}
+  if(t!==token)return
+  if(!Array.isArray(list)||!list.length)return msg('尚未找到符合照片，請換一張或稍後再試')
+  results=[...new Set(list)]
+  msg('找到 '+results.length+' 張可能有你的照片')
+  presentAlbum()
+ }catch(e){msg('請確認網路連線，使用 Safari 或 Chrome 重新開啟，並選用 JPG 照片。')}
+ finally{if(t===token){busy=false;enable()}}
+}
 window.addEventListener('pagehide',reset)
+openEvent()
+
 </script></html>
