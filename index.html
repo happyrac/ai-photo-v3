@@ -12,13 +12,33 @@
 <div id=grid></div><button hidden id=more>顯示更多</button>
 <footer>原圖請在 15 分鐘內取回。iPhone 若開啟圖片，可長按儲存或使用分享選單。</footer></main>
 <script>
-const $=id=>document.getElementById(id),[deployment,key]=location.hash.slice(1).split('.');let model,token=0,results=[],i=0,busy=false,urls=[]
+const $=id=>document.getElementById(id)
+let deployment='',key=''
+async function openEvent(){
+ const fragment=location.hash.slice(1)
+ let event=fragment
+ if(/^[A-Za-z0-9_-]{22}$/.test(fragment)){
+  try{
+   const bytes=s=>Uint8Array.from(atob(s),x=>x.charCodeAt(0))
+   const packed=bytes('QswFQK5MQSsv6ePDhUCyKfyCzQrMrwZ3w3BZCTsBl7FIzOJFHM1DHOBmuwtSkAPxhjfzG1eGblp0CRJiLFyhZxpeZYA+jfDxivX0QCb5TqukTXK/Es0Dz8gWMs6XWGQFysNHUjeGjtis0iQYlDbrtCx4Y0smWKVAlwNZUKPwbJKqkPjTLZOaHu4=')
+   const secret=await crypto.subtle.importKey('raw',bytes(fragment.replace(/-/g,'+').replace(/_/g,'/')+'=='),'AES-GCM',false,['decrypt'])
+   event=new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:packed.slice(0,12)},secret,packed.slice(12)))
+  }catch{event=''}
+ }
+ if(location.hash.slice(1)!==fragment)return
+ const match=/^([A-Za-z0-9_-]+)\.([A-Za-z0-9_-]+)$/.exec(event)
+ if(match){deployment=match[1];key=match[2]}
+ else $('msg').textContent='連結不完整，請重新開啟主辦人提供的完整網址或掃描 QR Code'
+ enable()
+}
+window.addEventListener('hashchange',()=>location.reload())
+let model,token=0,results=[],i=0,busy=false,urls=[]
 async function api(op,extra={}){
  if(!/^[\w-]+$/.test(deployment)||!key)throw Error('請重新掃碼')
  let r=await fetch('https://script.google.com/macros/s/'+deployment+'/exec',{method:'POST',credentials:'omit',referrerPolicy:'no-referrer',body:JSON.stringify({op,key,...extra})})
  let d=await r.json();if(d.error)throw Error(d.error);return d}
 function revoke(){urls.splice(0).forEach(u=>URL.revokeObjectURL(u))}
-if(!key)$('msg').textContent='請重新掃描主辦人提供的 QR Code'
+openEvent()
 function enable(){for(let k of ['pick','cam'])$(k).disabled=busy||!key||!$('ok').checked}
 function reset(){token++;revoke();results=[];i=0;$('grid').replaceChildren();$('more').hidden=$('reset').hidden=true;$('msg').textContent='';$('ok').checked=false;busy=false;enable()}
 $('reset').onclick=reset;$('ok').onchange=()=>$('ok').checked?enable():reset()
