@@ -1,0 +1,50 @@
+<!doctype html><html lang=zh-Hant><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>AI 照你｜活動尋照</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f4ea;color:#143c37;font:16px/1.7 system-ui,sans-serif}main{max-width:650px;margin:auto;padding:18px}header{background:radial-gradient(circle at 90% 22%,#ffbf76 0 8%,transparent 8.3%),radial-gradient(circle at 90% 22%,#31695c 0 22%,transparent 22.3%),#103e38;padding:24px;color:white;border-radius:24px}small{color:#ffcf8c;letter-spacing:3px}h1{font-size:40px;line-height:1.1;margin:22px 0 10px}section,article{background:white;border-radius:20px;padding:20px;margin:15px 0}h2{font-size:20px;margin:0}p,footer{font-size:14px;color:#516965}button,a{display:block;width:100%;padding:13px;text-align:center;text-decoration:none;border:0;border-radius:14px;background:#106557;color:white;font:bold 17px system-ui;cursor:pointer;margin:10px 0}button.secondary,a.secondary{color:#15594f;background:#e4f0eb}button:disabled{opacity:.45}input[type=text]{width:100%;padding:10px;font-size:16px}input[type=checkbox]{width:18px;height:18px;accent-color:#106557}#msg{color:#954917;font-weight:bold}#qr{text-align:center}#qr img{max-width:100%;height:auto}#link{overflow-wrap:anywhere}article img{width:100%;border-radius:10px}progress{width:100%;accent-color:#106557}button[hidden]{display:none}@media print{body *{visibility:hidden}#poster,#poster *{visibility:visible}#poster{position:absolute;top:0;left:0;width:100%;text-align:center}#poster button,#poster input,#poster p{display:none}}
+</style>
+<main><header><small>PHOTO FINDER　/　03</small><h1>AI 照你</h1>
+找回你在活動裡的精彩瞬間</header>
+<section><h2>拍一張，找回整場回憶</h2><p>請使用本人的單人正面照。自拍留在手機，系統會將人臉特徵傳給主辦人的 Google Apps Script做本次比對。搜尋結果可能包含其他人，請尊重他人隱私。</p>
+<p id=net></p><label><input id=ok type=checkbox> 我同意使用本人的人臉特徵尋照</label>
+<button id=cam disabled>立即自拍</button><button id=pick class=secondary disabled>從相簿選照片</button>
+<input hidden id=snap type=file accept="image/*" capture=user><input hidden id=photo type=file accept="image/*">
+<div role=status id=msg>首次使用需載入約 18 MB 的辨識模型</div><button class=secondary hidden id=reset>清除結果</button></section>
+<div id=grid></div><button hidden id=more>顯示更多</button>
+<footer>原圖請在 15 分鐘內取回。iPhone 若開啟圖片，可長按儲存或使用分享選單。</footer></main>
+<script>
+const $=id=>document.getElementById(id),[deployment,key]=location.hash.slice(1).split('.');let model,token=0,results=[],i=0,busy=false,urls=[]
+async function api(op,extra={}){
+ if(!/^[\w-]+$/.test(deployment)||!key)throw Error('請重新掃碼')
+ let r=await fetch('https://script.google.com/macros/s/'+deployment+'/exec',{method:'POST',credentials:'omit',referrerPolicy:'no-referrer',body:JSON.stringify({op,key,...extra})})
+ let d=await r.json();if(d.error)throw Error(d.error);return d}
+function revoke(){urls.splice(0).forEach(u=>URL.revokeObjectURL(u))}
+if(!key)$('msg').textContent='請重新掃描主辦人提供的 QR Code'
+function enable(){for(let k of ['pick','cam'])$(k).disabled=busy||!key||!$('ok').checked}
+function reset(){token++;revoke();results=[];i=0;$('grid').replaceChildren();$('more').hidden=$('reset').hidden=true;$('msg').textContent='';$('ok').checked=false;busy=false;enable()}
+$('reset').onclick=reset;$('ok').onchange=()=>$('ok').checked?enable():reset()
+$('cam').onclick=()=>$('snap').click();$('pick').onclick=()=>$('photo').click()
+async function show(){
+ let t=token,part=results.slice(i,i+4);$('more').hidden=true;
+ for(let ticket of part){
+ if(t!==token)return
+ const n=++i,box=document.createElement('article'),im=new Image(),a=document.createElement('button'),label=document.createElement('p')
+ label.textContent='照片 '+n+' · 正在載入預覽';a.textContent='取回原圖';box.append(im,label,a);$('grid').append(box)
+ a.onclick=async()=>{a.disabled=true;a.textContent='正在讀取原圖…'
+ try{let d=await api('file',{ticket});if(t!==token)return
+ let b=new Blob([Uint8Array.from(atob(d.data),v=>v.charCodeAt(0))],{type:d.type}),link=document.createElement('a');link.href=URL.createObjectURL(b);urls.push(link.href);link.download='photo-'+n+'.'+(d.type==='image/png'?'png':d.type==='image/webp'?'webp':'jpg');link.textContent='下載原圖 · '+(b.size/1048576).toFixed(1)+' MB';a.replaceWith(link);im.src=link.href
+ }catch(e){a.disabled=false;a.textContent='重新取回';label.textContent=e.message}}
+ try{let d=await api('preview',{ticket});if(t!==token)return;if(a.isConnected)im.src='data:'+d.type+';base64,'+d.data;label.textContent='照片 '+n}catch(e){label.textContent=e.message}
+ }
+ if(t===token)$('more').hidden=i>=results.length}
+$('more').onclick=show
+function load(){return new Promise((resolve,reject)=>{let s=document.createElement('script');s.src='./engine.js';s.onload=()=>init().then(resolve,reject);s.onerror=reject;document.head.append(s)})}
+for(let id of ['snap','photo'])$(id).onchange=async e=>{
+let file=e.target.files[0];e.target.value='';if(!file||busy||!$('ok').checked)return
+let t=++token;revoke();busy=true;enable();$('grid').replaceChildren();i=0;results=[];$('more').hidden=true;$('reset').hidden=false
+function msg(x){if(t===token)$('msg').textContent=x}
+try{msg('正在準備辨識模型…');await(model??=load());if(t!==token)return;msg('正在手機上辨識人臉…');let d=await scan(file,true);if(t!==token)return;if(d.length!==1)return msg(d.length?'請使用只有一人的照片':'找不到人臉，請改用清晰的正面照')
+msg('正在搜尋本場相簿…');let list;try{list=(await api('match',{v:Array.from(d[0])})).hits}catch(e){return msg('無法完成搜尋，請稍後重試。'+e.message)}
+if(t!==token)return;results=list;msg(list.length?'找到 '+list.length+' 張可能有你的照片':'尚未找到符合照片，請換一張或稍後再試');show()
+}catch(e){console.error(e);msg('請確認網路連線，使用 Safari 或 Chrome 重新開啟，並選用 JPG 照片。')}finally{if(t===token){busy=false;enable()}}}
+window.addEventListener('pagehide',reset)
+</script></html>
